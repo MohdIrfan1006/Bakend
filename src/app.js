@@ -22,7 +22,7 @@ import userRouter from "./routes/user.route.js";
 //routes declaration
 app.use("/api/v1/users", userRouter);
 
-// 👇 Global error handler - ye hamesha sabse LAST mein hona chahiye
+//  Global error handler
 app.use((err, req, res, next) => {
   const statusCode = err.statusCode || 500;
   return res.status(statusCode).json({

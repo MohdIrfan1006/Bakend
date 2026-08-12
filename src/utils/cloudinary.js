@@ -8,13 +8,6 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
-console.log(
-  "DEBUG ENV VALUES:",
-  process.env.CLOUDINARY_CLOUD_NAME,
-  process.env.CLOUDINARY_API_KEY,
-  process.env.CLOUDINARY_API_SECRET
-);
-
 // Upload function
 const uploadOnCloudinary = async (localFilePath) => {
   try {
@@ -24,7 +17,7 @@ const uploadOnCloudinary = async (localFilePath) => {
       resource_type: "auto",
     });
 
-    console.log("file is uploaded on cloudinary ", response.url);
+    // console.log("file is uploaded on cloudinary ", response.url);
 
     if (fs.existsSync(localFilePath)) {
       fs.unlinkSync(localFilePath);
